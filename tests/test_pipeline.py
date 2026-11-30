@@ -21,8 +21,8 @@ EVAL_CFG = {
 }
 def _frame(n: int = 200, seed: int = 0) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
-    human = [f"h{i}" for i in range]
-    ai= [f"a{i}" for i in range]
+    human = [f"h{i}" for i in range(50)]
+    ai= [f"a{i}" for i in range(50)]
     rows = []
     for i in range(n):
         label = i % 2

@@ -14,7 +14,7 @@ def load_run_cfg(cfg: dict, name: str) -> dict:
     """"""
     if name not in cfg["runs"]:
         raise KeyError(f"Unknown run '{name}'. Known runs: {sorted(cfg['runs'])}")
-    return {**cfg["default"], **cfg["runs"][name]}
+    return {**cfg["defaults"], **cfg["runs"][name]}
 
 def fit_kwargs(run_cfg: dict) -> dict:
     return {
@@ -31,7 +31,7 @@ def train_run(df: pd.DataFrame, run_cfg: dict, eval_cfg: dict):
     the threshold is set once, in here, on a mixed length copy of val, and saved with the model. 
     Evaluation reads it back and never picks its own
     """
-    trian = df[df["split"] == "train"]
+    train = df[df["split"] == "train"]
     val = df[df["split"] == 'val']
     if run_cfg["augmentation_copies"] > 0:
         train = add_truncated_copies(

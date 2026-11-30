@@ -13,7 +13,7 @@ defaults:
 
 runs:
   baseline: {}
-  augemented:
+  augmented:
     augmentation_copies: 2
 
 evaluation:

@@ -20,7 +20,7 @@ def evaluate_run(df: pd.DataFrame, model, meta: dict, eval_cfg: dict, split: str
     report = {"split": split, "threshold": thr}
     report["full_text"] = summarise(d["label"], score(vec, clf, d["text"]), thr)
 
-    mixed = truncate_random(d, eval_cfg["mixed_length_seed"], eval_cfg["mixed_min_word"])
+    mixed = truncate_random(d, eval_cfg["mixed_length_seed"], eval_cfg["mixed_min_words"])
     report["mixed_length"] = summarise(mixed["label"], score(vec, clf, mixed["text"]), thr)
 
     report["by_length"] = {}
@@ -46,7 +46,7 @@ def _to_json(o): return o.item() if hasattr(o, "item") else str(o)
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Evaluate a trained run")
     parser.add_argument("run")
-    parser.add_argument("--config", default="config/data.yaml")
+    parser.add_argument("--config", default="configs/model.yaml")
     parser.add_argument("--split", default="val", choices=["val", "test"])
     parser.add_argument("--topics", default="store_code", help="also run; leave one topic out")
     args = parser.parse_args(argv)
