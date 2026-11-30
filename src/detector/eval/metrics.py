@@ -22,4 +22,4 @@ def summarise(y_true, scores, threshold:float | None = None) -> dict:
     }
     if threshold is not None:
         out.update(rates_at_threshold(y_true, scores, threshold))
-    return out
+    return
