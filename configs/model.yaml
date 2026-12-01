@@ -21,3 +21,9 @@ evaluation:
   length_grid: [20, 30, 45, 60, 100, 200]
   mixed_length_seed: 123
   mixed_min_words: 20
+
+transformer:
+  inputs_path: data/processed/transformer_imputs.parquet
+  augmentation_copies: 1
+  augmentation_min_words: 20
+  augmentation_seeed: 0
