@@ -29,7 +29,7 @@ def prefix_features(nll, entropy, top1, K: int) -> list[float]:
 def index_tokens(tokens: pd.DataFrame) -> dict:
     """text_key -> (token_starts, nll, entropy, top1) arrays, for fast lookup"""
     return {
-        r.text_key: (r.token_start r.nll, r.entropy, r.top1)
+        r.text_key: (r.token_start, r.nll, r.entropy, r.top1)
         for r in tokens.itertuples(index=False)
     }
 
