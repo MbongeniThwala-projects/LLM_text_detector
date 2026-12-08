@@ -54,3 +54,5 @@ def test_api_uses_saved_threshold_rejects_short_text(tmp_path):
 
     short = client.post("/score", json={"text": "far too short to judge"})
     assert short.status_code == 422
+
+    
