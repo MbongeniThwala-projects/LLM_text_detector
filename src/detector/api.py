@@ -29,3 +29,23 @@ def create_app(model_dir: str | None = None, run: str | None = None) -> FastAPI:
     meta = json.loads((folder / "meta.json").read_text())
 
     app = FastAPI(title="AI text detector", version="0.1.0")
+
+    @app.get("/health")
+    def health() -> dict:
+        return {"status": "ok", "run": run, "threshold": meta["threshold"]}
+
+    @app.post("/score", response_model=ScoreResponse)
+    def score_text(req: ScoreRequest) -> ScoreResponse:
+        n_words = len(req.text.split())
+        if n_words < MIN_WORDS:
+            raise HTTPException(422, f"Texr has {n_words} words; at least {MIN_WORDS} are needed.")
+        s = float(score(vec, clf, [req.text])[0])
+        return ScoreResponse(
+            score=s,
+            flagged=s > meta["threshold"],
+            threshold=meta["threshold"],
+            fpr_budget=meta["fpr_budget"],
+            n_words=n_words,
+            run=run
+        )
+    return app
